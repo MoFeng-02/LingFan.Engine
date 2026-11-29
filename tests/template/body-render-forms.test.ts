@@ -74,11 +74,15 @@ describe("列身体：身体表来自生成物（body-table-from-generated）", 
 });
 
 describe("列身体：框架形态把落法留给自己（body-framework-owns-render）", () => {
-  it("Vue / React 组合根交 onBody 而不是 bodyContainer", () => {
+  it("Vue / React 组合根交 onBody + scenesTable（落法与表缺一即断链）", () => {
     for (const form of DECLARATIVE) {
       const text = code(form.entry);
       expect(text, `${form.id} 组合根没接管身体落法`).toContain("onBody");
       expect(text, `${form.id} 组合根取了 bodyStore`).toContain("bodyStore");
+      // 表必须一并交给宿主：只接落法不交表，身体层查空表，每个身体都报「未注册」
+      expect(text, `${form.id} 组合根没交 scenesTable`).toContain(
+        "scenesTable: scenes",
+      );
       expect(
         text,
         `${form.id} 组合根还传了 bodyContainer，会与框架的渲染树打架`,

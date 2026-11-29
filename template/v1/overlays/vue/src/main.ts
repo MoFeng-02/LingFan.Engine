@@ -23,7 +23,7 @@ import { STORIES } from "./stories";
 import { LANGS } from "./langs";
 import { controlsStore } from "./controls";
 import { mountStore } from "./mounts";
-import { bodyStore } from "./scenes";
+import { bodyStore, scenes } from "./scenes";
 import App from "./App.vue";
 
 /**
@@ -104,6 +104,9 @@ if (dom !== undefined) {
     onMounts: (raw) => mountStore.set(raw),
     // 列身体落法由 Vue 接管：`#body` 的子节点归 `BodyHost` 渲染（所以不传 bodyContainer）
     onBody: (view) => bodyStore.set(view),
+    // 「名字 → 身体组件」表：来自生成物（经 ./scenes 唯一出口）——不交表身体层查空表，
+    // 每个身体都会报「未注册」（落法与表是两件事，缺一即断链）
+    scenesTable: scenes,
     // 操作句柄另走一条路：值进 mountStore（随存档），句柄进 controlsStore（不进快照）
     onControls: (controls) => controlsStore.set(controls),
   }).catch((error: unknown) => {
